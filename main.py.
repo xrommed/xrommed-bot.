@@ -1,0 +1,44 @@
+import os
+import requests
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+async def home(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "💎 Добро пожаловать в Xrommed!\n\n"
+        "Выбери раздел:\n"
+        "/catalog — Каталог Telegram Gifts\n"
+        "/market — Обзор рынка\n"
+        "/prices — Цены\n"
+        "/analytics — Аналитика\n"
+        "/news — Новости"
+    )
+
+async def catalog(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("💎 Каталог Telegram Gifts скоро появится.")
+
+async def market(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("📊 Обзор рынка скоро появится.")
+
+async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("💰 Раздел цен скоро появится.")
+
+async def analytics(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("📈 Аналитика скоро появится.")
+
+async def news(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("📰 Новости скоро появятся.")
+
+app = Application.builder().token(TOKEN).build()
+
+app.add_handler(CommandHandler("start", home))
+app.add_handler(CommandHandler("home", home))
+app.add_handler(CommandHandler("catalog", catalog))
+app.add_handler(CommandHandler("market", market))
+app.add_handler(CommandHandler("prices", prices))
+app.add_handler(CommandHandler("analytics", analytics))
+app.add_handler(CommandHandler("news", news))
+
+app.run_polling()
